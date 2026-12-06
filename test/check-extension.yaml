@@ -34,5 +34,5 @@ spec:
              exit 0
            fi
            DB_URI=$(echo $DB_URI | sed "s|/\*|/|")
-           test "$(psql "$DB_URI" -tAc "SELECT EXISTS (SELECT FROM pg_catalog.pg_extension WHERE extname = '${EXT_SQL_NAME}' AND extversion = '${EXT_VERSION}')" -q)" = "t"
+           test "$(psql "$DB_URI" -tAc "SELECT EXISTS (SELECT FROM pg_catalog.pg_available_extensions WHERE name = '${EXT_SQL_NAME}' AND installed_version = default_version AND installed_version = '${EXT_VERSION}')" -q)" = "t"
            echo "Extension '${EXT_SQL_NAME} v${EXT_VERSION}' is installed!"
