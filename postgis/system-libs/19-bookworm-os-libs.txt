@@ -32,7 +32,7 @@ libssh2-1_1.10.0-3+deb12u1_amd64.deb
 libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb MD5Sum:9a1adaaf7357666e817f3aaded74e210
 libcfitsio10_4.2.0-3_amd64.deb MD5Sum:c9e785735af14b6a90fc80990a634eb2
 libcurl4_7.88.1-10+deb12u15_amd64.deb MD5Sum:31f3ce5464013ac2f6f580533dbeb9fb
-libde265-0_1.0.11-1+deb12u3_amd64.deb
+libde265-0_1.0.11-1+deb12u4_amd64.deb
 libdeflate0_1.14-1_amd64.deb MD5Sum:e505f1277c856889aa2b539320e3e154
 libexpat1_2.5.0-1+deb12u5_amd64.deb
 libpng16-16_1.6.39-2+deb12u6_amd64.deb
@@ -43,7 +43,7 @@ libfyba0_4.1.1-8_amd64.deb MD5Sum:972a096e93e0a5bc5b3e5ddcb839178a
 libjbig0_2.1-6.1_amd64.deb MD5Sum:5e126e3852ae239341c233a50690e2d6
 liblerc4_4.0.0+ds-2_amd64.deb MD5Sum:100ad75d6812ac853407f24c40076b02
 libwebp7_1.2.4-0.2+deb12u1_amd64.deb MD5Sum:19f6c9801f036b0615b9bf650c3ee1fa
-libtiff6_4.5.0-6+deb12u4_amd64.deb MD5Sum:f283ac0d100dc6a749470b06e3908a8a
+libtiff6_4.5.0-6+deb12u5_amd64.deb
 libgeotiff5_1.7.1-2+b1_amd64.deb MD5Sum:31740ac80f3b6d2fe054ae61de84fb29
 libgif7_5.2.1-2.5+deb12u1_amd64.deb MD5Sum:63cf3dd05c8f28e6ab6559567b2e4ff0
 libgomp1_12.2.0-14+deb12u1_amd64.deb MD5Sum:898439c6702dbfd9723d747fb99086d4
@@ -53,7 +53,8 @@ libhdf4-0_4.2.15-5_amd64.deb MD5Sum:485cb03a8340cac0d46cca071df1fc60
 libsz2_1.0.6-1+b1_amd64.deb MD5Sum:6ab72da8580d02d7cb0d8c968fc83c36
 libhdf5-103-1_1.10.8+repack1-1_amd64.deb MD5Sum:99fa047a59160d481d5c8623e66d5b5b
 libx265-199_3.5-2+b1_amd64.deb MD5Sum:e34942e4ea1c8063121bb734849b2cc0
-libheif1_1.15.1-1+deb12u1_amd64.deb MD5Sum:548fef31d81accc00bc48be783a6820c
+libheif1_1.15.1-1+deb12u3_amd64.deb
+libjson-c5_0.16-2_amd64.deb MD5Sum:f2f6ecf1d26a6e0716cc2cda7a542e52
 libhwy1_1.0.3-3+deb12u1_amd64.deb MD5Sum:c60a8b73f729100d6002c39bddf003fe
 liblcms2-2_2.14-2+deb12u1_amd64.deb MD5Sum:4a701d009079104e62992b219cee5f6e
 libjxl0.7_0.7.0-10+deb12u1_amd64.deb MD5Sum:cbd88a6c462e75b468530cdbc77913ac
