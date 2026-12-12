@@ -34,7 +34,7 @@ libssh2-1t64_1.11.1-1+deb13u2_amd64.deb MD5Sum:be952cf8c3cec0f7f280602d4ed8650a
 libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb MD5Sum:2236f74408884d9554a0c8e49008b2be
 libcfitsio10t64_4.6.2-2_amd64.deb MD5Sum:856f7ba809c5e389e30d711356d158d9
 libcurl4t64_8.14.1-2+deb13u7_amd64.deb MD5Sum:8b8f269811a5d52b768649ac61316829
-libde265-0_1.0.15-1+deb13u2_amd64.deb MD5Sum:2d861cd6365705026b8b5035f9e6ca37
+libde265-0_1.1.3-0+deb13u1_amd64.deb
 libdeflate0_1.23-2_amd64.deb MD5Sum:7c4b5c0d85726d2d9475d48d3587c775
 libpng16-16t64_1.6.48-1+deb13u6_amd64.deb MD5Sum:1c23fe6862365c4720efe4dcb4f0fecb
 libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb MD5Sum:18a7d096d2308d71db47e103ac7f6359
@@ -53,9 +53,9 @@ libgomp1_14.2.0-19_amd64.deb MD5Sum:802973e7a4112ca440303b5beecfede6
 libsz2_1.1.3-1+b1_amd64.deb MD5Sum:1d27983f2f9ef5efd8b47652603560cd
 libhdf4-0_4.3.0-1+b1_amd64.deb MD5Sum:8556b8f8c732f924b5b0130628a6559e
 libhdf5-310_1.14.5+repack-3_amd64.deb MD5Sum:b96e3a5656dcd4452dee459ba4ac10e1
-libheif-plugin-libde265_1.23.6-2~deb13u1_amd64.deb MD5Sum:7be8efac7f439038a14eaf104a24a79a
-libheif-plugin-dav1d_1.23.6-2~deb13u1_amd64.deb MD5Sum:3f47e4ae199c1dcde3856eac9de1345e
-libheif1_1.23.6-2~deb13u1_amd64.deb MD5Sum:5a9dac736498dd4bf33beda8a9623a53
+libheif-plugin-libde265_1.23.7-2~deb13u1_amd64.deb
+libheif-plugin-dav1d_1.23.7-2~deb13u1_amd64.deb
+libheif1_1.23.7-2~deb13u1_amd64.deb
 libjson-c5_0.18+ds-1_amd64.deb MD5Sum:2afaa0abf1f11e7f2d5aa1e789148632
 libhwy1t64_1.2.0-2+b2_amd64.deb MD5Sum:177f80e86a547d33588772be06c21e45
 liblcms2-2_2.16-2+deb13u2_amd64.deb MD5Sum:263113687b91aafa4e934fa16d91291b
