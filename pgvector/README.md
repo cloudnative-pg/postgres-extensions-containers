@@ -30,7 +30,7 @@ spec:
     - name: pgvector
       image:
         # renovate: suite=trixie-pgdg depName=postgresql-18-pgvector
-        reference: ghcr.io/cloudnative-pg/pgvector:0.8.7-18-trixie
+        reference: ghcr.io/cloudnative-pg/pgvector:1.0.0-18-trixie
 ```
 
 ### 2. Enable the extension in a database
@@ -51,7 +51,7 @@ spec:
   extensions:
   - name: vector
     # renovate: suite=trixie-pgdg depName=postgresql-18-pgvector extractVersion=^(?<version>\d+\.\d+\.\d+)
-    version: '0.8.7'
+    version: '1.0.0'
 ```
 
 ### 3. Verify installation
