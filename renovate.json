@@ -80,10 +80,10 @@
       "description": "updates the engine version of the dagger modules",
       "customType": "regex",
       "managerFilePatterns": [
-        "dagger/**/dagger.json"
+        "dagger/**/dagger-module.toml"
       ],
       "matchStrings": [
-        "\"engineVersion\":\\s*\"(?<currentValue>v[^\"]+)\""
+        "engineVersion\\s*=\\s*\"(?<currentValue>v[^\"]+)\""
       ],
       "datasourceTemplate": "github-tags",
       "depNameTemplate": "dagger/dagger",
