@@ -6,9 +6,13 @@ on:
       - main
     paths:
       - 'dagger/maintenance/**'
+      - 'dagger.toml'
+      - 'dagger.lock'
   pull_request:
     paths:
       - 'dagger/maintenance/**'
+      - 'dagger.toml'
+      - 'dagger.lock'
   workflow_dispatch:
 
 defaults:
