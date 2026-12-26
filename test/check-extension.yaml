@@ -24,7 +24,7 @@ spec:
                 name: (join('-', [$values.name, 'app']))
                 key: uri
         # renovate: datasource=docker depName=alpine/psql versioning=docker
-        image: alpine/psql:19.0@sha256:5b625063bf2639ad960a26458a6741e9b93c48a081b41bf18ce7014676f4bd88
+        image: alpine/psql:19.0@sha256:a042683b6afd72f0702dabde1fedba153b2befe360d49ede28e3e670b5d9fd1f
         command: ['sh', '-c']
         args:
          - |
