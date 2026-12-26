@@ -168,7 +168,7 @@ tasks:
   create-extension:
     desc: Scaffold a new extension directory. Usage - task create-extension NAME=myextension
     cmds:
-      - dagger call -sm ./dagger/maintenance/ create --name {{.NAME}} export --path ./{{.NAME}}
+      - dagger call -sm ./dagger/maintenance/ create --templates-dir=./templates --name {{.NAME}} export --path ./{{.NAME}}
     preconditions:
       - sh: test -n "{{.NAME}}"
         msg: 'NAME variable is required. Usage - task create-extension NAME=myextension'
@@ -233,7 +233,7 @@ tasks:
     run: once
     vars:
       # renovate: datasource=github-tags depName=dagger/dagger versioning=semver
-      DAGGER_ENGINE_VERSION: v0.21.12
+      DAGGER_ENGINE_VERSION: v1.0.0
     cmds:
       - >
         docker run -d -v /var/lib/dagger --name {{ .DAGGER_ENGINE_NAME }} --restart always --network {{ .E2E_NETWORK }}

@@ -60,7 +60,7 @@ For more complex setups, you can use the `dagger` command directly to customize
 distributions or package names:
 
 ```bash
-dagger call -sm ./dagger/maintenance/ create --name="<name>" [ARGUMENTS] \
+dagger call -sm ./dagger/maintenance/ create --templates-dir=./templates --name="<name>" [ARGUMENTS] \
   export --path ./<name>
 ```
 

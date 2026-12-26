@@ -6,9 +6,13 @@ on:
       - main
     paths:
       - 'dagger/maintenance/**'
+      - 'dagger.toml'
+      - 'dagger.lock'
   pull_request:
     paths:
       - 'dagger/maintenance/**'
+      - 'dagger.toml'
+      - 'dagger.lock'
   workflow_dispatch:
 
 defaults:
@@ -32,16 +36,6 @@ jobs:
         with:
           go-version-file: dagger/maintenance/go.mod
           cache-dependency-path: dagger/maintenance/go.sum
-
-      - name: Generate the Dagger client
-        uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
-        env:
-          # renovate: datasource=github-tags depName=dagger/dagger versioning=semver
-          DAGGER_VERSION: 0.21.12
-        with:
-          version: ${{ env.DAGGER_VERSION }}
-          verb: develop
-          module: ./dagger/maintenance/
 
       - name: Run unit tests
         working-directory: dagger/maintenance
