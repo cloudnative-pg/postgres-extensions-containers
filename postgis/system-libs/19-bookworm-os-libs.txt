@@ -1,7 +1,7 @@
 libgeos3.15.1_3.15.1-1.pgdg12+1_amd64.deb MD5Sum:5dcc0f43e952895a021b7922e7030a69
 libgeos-c1t64_3.15.1-1.pgdg12+1_amd64.deb MD5Sum:95084be26456745302f859e24164af53
 libproj25_9.9.0-1.pgdg12+1_amd64.deb MD5Sum:6010756fa20223b25bf5735b5d266b1c
-libgdal39_3.13.3+dfsg-2.pgdg12+1_amd64.deb MD5Sum:5bc350a448a3f6c991fb5b2a0f474f88
+libgdal39_3.13.4+dfsg-1.pgdg12+1_amd64.deb MD5Sum:09112f81c7b7f20bf91bfe0463a7acc3
 libsfcgal2_2.3.0-1.pgdg12+1_amd64.deb MD5Sum:077025e1eabcf5abbe14e5be6f7c078f
 libabsl20220623_20220623.1-1+deb12u2_amd64.deb MD5Sum:97aad1a44aebe65b420347022449ad90
 libaec0_1.0.6-1+b1_amd64.deb MD5Sum:42611bf8032dad2d74c26d8dc084d322
@@ -34,7 +34,7 @@ libcfitsio10_4.2.0-3_amd64.deb MD5Sum:c9e785735af14b6a90fc80990a634eb2
 libcurl4_7.88.1-10+deb12u15_amd64.deb MD5Sum:31f3ce5464013ac2f6f580533dbeb9fb
 libde265-0_1.0.11-1+deb12u4_amd64.deb
 libdeflate0_1.14-1_amd64.deb MD5Sum:e505f1277c856889aa2b539320e3e154
-libexpat1_2.5.0-1+deb12u5_amd64.deb
+libexpat1_2.5.0-1+deb12u6_amd64.deb
 libpng16-16_1.6.39-2+deb12u6_amd64.deb
 libfreetype6_2.12.1+dfsg-5+deb12u4_amd64.deb MD5Sum:8ee3bd604ace008bee4083b14746dedb
 libfontconfig1_2.14.1-4_amd64.deb MD5Sum:522c4fa1fecd36d0f11eb6970fcd1364
