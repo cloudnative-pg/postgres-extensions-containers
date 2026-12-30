@@ -33,7 +33,7 @@ jobs:
           version: ${{ env.DAGGER_VERSION }}
           verb: call
           module: ./dagger/maintenance/
-          args: get-oslibs-targets
+          args: get-os-libs-targets
 
       - name: Set extensions output
         id: get-extensions
@@ -71,7 +71,7 @@ jobs:
           version: ${{ env.DAGGER_VERSION }}
           verb: call
           module: ./dagger/maintenance/
-          args: update-oslibs --target ${{ matrix.extension }} export --path=.
+          args: update-os-libs --target ${{ matrix.extension }} export --path=.
 
       - name: Diff
         run: |

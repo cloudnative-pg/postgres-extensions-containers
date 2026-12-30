@@ -148,7 +148,7 @@ tasks:
     silent: true
     cmds:
       - echo -e "{{.BLUE}}Updating OS libs for {{.TARGET}}...{{.NC}}"
-      - dagger call -sm ./dagger/maintenance/ update-oslibs --source . --target {{.TARGET}} export --path .
+      - dagger call -sm ./dagger/maintenance/ update-os-libs --source . --target {{.TARGET}} export --path .
     requires:
       vars:
         - name: TARGET
@@ -157,7 +157,7 @@ tasks:
     desc: Update OS libs for all the available targets
     vars:
       TARGETS:
-        sh: dagger call -sm ./dagger/maintenance/ get-oslibs-targets | tr -d '[]"' | tr ',' '\n'
+        sh: dagger call -sm ./dagger/maintenance/ get-os-libs-targets | tr -d '[]"' | tr ',' '\n'
     cmds:
       - for:
           var: TARGETS
