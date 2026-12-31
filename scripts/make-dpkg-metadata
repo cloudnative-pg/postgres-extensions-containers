@@ -1,0 +1,79 @@
+#!/bin/bash
+#
+# make-dpkg-metadata
+#
+# Reads the manifest written by `ship`, finds the dpkg package that owns each
+# shipped file, and writes distroless-style package metadata into $PAYLOAD:
+#
+#   var/lib/dpkg/status.d/<pkg>           package description (dpkg-query -s)
+#   var/lib/dpkg/status.d/<pkg>.md5sums   files of <pkg> in the final image
+#   usr/share/doc/<pkg>/copyright         copyright file (read by Syft)
+#   licenses/<pkg>/copyright              symlink to the file above (CNPG convention)
+#   etc/os-release, etc/debian_version    distribution identification
+#
+# Fails if a shipped file is not owned by any package.
+
+set -euo pipefail
+
+PAYLOAD=${PAYLOAD:-/payload}              # final image layout
+MANIFEST=${MANIFEST:-/payload.manifest}   # "<builder path><TAB><final path>"
+work=$(mktemp -d)                         # temporary files
+
+# Build a "<path><TAB><package>" index from the dpkg file lists.
+# The package name comes from the .list file name, without the ":<arch>"
+# suffix (libgdal39:arm64.list -> libgdal39).
+awk -v OFS='\t' '{ n = FILENAME; sub(/.*\//, "", n); sub(/\.list$/, "", n); sub(/:.*/, "", n); print $0, n }' \
+  /var/lib/dpkg/info/*.list > "$work/index"
+
+# For each shipped file, resolve its builder path through any symlinks
+# (dpkg only knows real paths). Skip entries that are symlinks in the payload.
+# Output: "<real builder path><TAB><final path>"
+while IFS=$'\t' read -r orig final; do
+  [ -L "$PAYLOAD/$final" ] && continue
+  printf '%s\t%s\n' "$(readlink -f "$orig")" "$final"
+done < "$MANIFEST" > "$work/shipped"
+
+# Look each file up in the index. If the /usr/... path is not found, retry
+# without "/usr" (bookworm packages register files under /lib, /bin, /sbin).
+# Output: "<package><TAB><final path>"; files without an owner go to unowned.
+awk -F'\t' -v OFS='\t' -v unowned="$work/unowned" '
+  NR == FNR { owner[$1] = $2; next }
+  {
+    p = $1
+    if (!(p in owner) && p ~ /^\/usr\/(lib|bin|sbin)\//) p = substr(p, 5)
+    if (p in owner) print owner[p], $2
+    else print $1, $2 > unowned
+  }' "$work/index" "$work/shipped" > "$work/owned"
+
+# Stop if any shipped file has no owning package.
+if [ -s "$work/unowned" ]; then
+  echo "ERROR: shipped files not owned by any package:" >&2
+  cat "$work/unowned" >&2
+  exit 1
+fi
+
+# For each package that owns at least one shipped file: write its status
+# entry, copy its copyright file to usr/share/doc/<pkg>/ (adding it to the
+# package's file list), and make licenses/<pkg>/copyright a relative symlink
+# to that copy.
+mkdir -p "$PAYLOAD/var/lib/dpkg/status.d" "$PAYLOAD/etc"
+cut -f1 "$work/owned" | sort -u > "$work/packages"
+while read -r pkg; do
+  dpkg-query -s "$pkg" > "$PAYLOAD/var/lib/dpkg/status.d/$pkg"
+  mkdir -p "$PAYLOAD/usr/share/doc/$pkg" "$PAYLOAD/licenses/$pkg"
+  cp -L "/usr/share/doc/$pkg/copyright" "$PAYLOAD/usr/share/doc/$pkg/copyright"
+  printf '%s\t%s\n' "$pkg" "usr/share/doc/$pkg/copyright" >> "$work/owned"
+  ln -s "../../usr/share/doc/$pkg/copyright" "$PAYLOAD/licenses/$pkg/copyright"
+done < "$work/packages"
+
+# Write each package's .md5sums: "<md5>  <final path>" for every file it
+# owns, hashed from the copy in $PAYLOAD. Sorted for reproducible output.
+sort -t$'\t' -k1,1 -k2,2 "$work/owned" | while IFS=$'\t' read -r pkg final; do
+  (cd "$PAYLOAD" && md5sum "$final") >> "$PAYLOAD/var/lib/dpkg/status.d/$pkg.md5sums"
+done
+
+# Copy the distribution identification files used by scanners.
+cp -L /etc/os-release /etc/debian_version "$PAYLOAD/etc/"
+
+echo "packages: $(wc -l < "$work/packages")  files: $(wc -l < "$work/owned")  manifest entries: $(wc -l < "$MANIFEST")"
+rm -rf "$work"

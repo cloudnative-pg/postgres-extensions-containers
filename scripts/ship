@@ -1,0 +1,74 @@
+#!/bin/bash
+#
+# ship SRC... DST
+#
+# Copy files from the builder filesystem into the final image layout under
+# $PAYLOAD, and remember where each file came from.
+#
+# It is meant as a drop-in replacement for a Dockerfile line such as
+#
+#     COPY --from=builder /usr/share/gdal/ /share/gdal/
+#
+# which becomes, inside the builder stage,
+#
+#     ship /usr/share/gdal/ share/gdal/
+#
+# and behaves the same way COPY does:
+#   - a directory SRC copies its *contents* into DST (not the directory itself);
+#   - a symlink given directly as SRC is followed, so its target's content is
+#     copied (e.g. the postgis.control alternatives link);
+#   - symlinks found *inside* a copied directory are kept as symlinks;
+#   - a DST ending in "/" is a directory, and a file SRC keeps its basename;
+#   - several SRC arguments (e.g. an expanded glob) can be given at once.
+#
+# For every non-directory entry it copies, it appends one line to $MANIFEST:
+#
+#     <original path in the builder><TAB><final path relative to $PAYLOAD>
+#
+# e.g. "/usr/lib/postgresql/18/lib/postgis-3.so<TAB>lib/postgis-3.so".
+# make-dpkg-metadata later uses the original path to find the owning dpkg
+# package and the final path to write that package's .md5sums.
+#
+# The manifest lives outside $PAYLOAD so it is not shipped.
+
+set -euo pipefail
+
+PAYLOAD=${PAYLOAD:-/payload}              # root of the final image layout
+MANIFEST=${MANIFEST:-/payload.manifest}   # original -> final path pairs
+
+# The last argument is the destination, everything before it is a source.
+# A leading "/" on DST is dropped: final paths are relative to $PAYLOAD.
+dst=${*: -1}; dst=${dst#/}
+srcs=("${@:1:$#-1}")
+
+# Append one "original<TAB>final" pair to the manifest.
+record() { printf '%s\t%s\n' "$1" "$2" >> "$MANIFEST"; }
+
+for src in "${srcs[@]}"; do
+  if [ -d "$src" ]; then
+    # Directory: copy its contents into DST, preserving modes, timestamps
+    # and inner symlinks (cp -a), exactly like COPY does.
+    target=${dst%/}
+    mkdir -p "$PAYLOAD/$target"
+    cp -a "$src/." "$PAYLOAD/$target/"
+
+    # Record every file and symlink that was copied (directories are not
+    # recorded: dpkg .md5sums never list them). Paths are rebuilt from the
+    # same relative path on both sides.
+    (cd "$src" && find . ! -type d) | while IFS= read -r f; do
+      record "${src%/}/${f#./}" "$target/${f#./}"
+    done
+  else
+    # Single file (or a symlink to one): DST/ means "into this directory,
+    # keep the file name", otherwise DST is the full target file name.
+    case $dst in
+      */) final="$dst$(basename "$src")" ;;
+      *)  final=$dst ;;
+    esac
+    mkdir -p "$PAYLOAD/$(dirname "$final")"
+
+    # -L follows a symlink source, as COPY does for its own arguments.
+    cp -L --preserve=mode,timestamps "$src" "$PAYLOAD/$final"
+    record "$src" "$final"
+  fi
+done

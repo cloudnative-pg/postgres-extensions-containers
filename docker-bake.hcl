@@ -32,6 +32,10 @@ target "default" {
 
   dockerfile = "Dockerfile"
   context = "${metadata.name}/"
+  // Shared build helpers, available to Dockerfiles as `COPY --from=scripts ...`
+  contexts = {
+    scripts = "scripts/"
+  }
   name = getBuildName(metadata.name, build.distro, build.pgVersion)
 
   tags = [
